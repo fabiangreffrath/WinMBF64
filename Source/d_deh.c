@@ -1830,11 +1830,11 @@ void deh_procPointer(DEHFILE *fpin, FILE* fpout, char *line) // done
       if (!strcasecmp(key,deh_state[4]))  // Codep frame (not set in Frame deh block)
         {
           states[indexnum].action = deh_codeptr[value];
-          if (fpout) fprintf(fpout," - applied %p from codeptr[%ld] to states[%d]\n",deh_codeptr[value],value,indexnum);
+          if (fpout) fprintf(fpout," - applied %p from codeptr[%ld] to states[%d]\n",deh_codeptr[value].v,value,indexnum);
           // Write BEX-oriented line to match:
           for (i=0;i<NUMSTATES;i++)
             {
-              if (deh_bexptrs[i].cptr == deh_codeptr[value])
+              if (deh_bexptrs[i].cptr.v == deh_codeptr[value].v)
                 {
                   if (fpout) fprintf(fpout,"BEX [CODEPTR] -> FRAME %d = %s\n",
                                      indexnum, &deh_bexptrs[i].lookup[2]);
@@ -1844,7 +1844,7 @@ void deh_procPointer(DEHFILE *fpin, FILE* fpout, char *line) // done
         }
       else
         if (fpout) fprintf(fpout,"Invalid frame pointer index for '%s' at %ld, xref %p\n",
-                           key, value, deh_codeptr[value]);
+                           key, value, deh_codeptr[value].v);
     }
   return;
 }
