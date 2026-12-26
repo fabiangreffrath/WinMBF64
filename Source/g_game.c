@@ -583,8 +583,8 @@ static void G_DoLoadLevel(void)
   joyxmove = joyymove = 0;
   mousex = mousey = 0;
   sendpause = sendsave = paused = false;
-  memset (mousebuttons, 0, sizeof(mousebuttons));
-  memset (joybuttons, 0, sizeof(joybuttons));
+  memset (mousearray, 0, sizeof(mousearray));
+  memset (joyarray, 0, sizeof(joyarray));
 
   //jff 4/26/98 wake up the status bar in case were coming out of a DM demo
   // killough 5/13/98: in case netdemo has consoleplayer other than green

@@ -81,7 +81,7 @@ unsigned long host_to_net32(unsigned int value)
 {
 	union
 	{
-		unsigned long l;
+		uint32_t l;
 		char b[4];
 	} data;
 
@@ -92,7 +92,7 @@ unsigned long host_to_net32(unsigned int value)
 
 unsigned long net_to_host32(unsigned int value)
 {
-	unsigned long l = value;
+	uint32_t l = value;
 
 	return SDLNet_Read32(&l);
 }
