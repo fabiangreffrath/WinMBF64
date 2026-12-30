@@ -78,7 +78,7 @@ typedef struct
 //
 typedef struct
 {
-  char istexture;            //jff 3/23/98 make char for comparison
+  signed char istexture;     //jff 3/23/98 make char for comparison
   char endname[9];           //  if false, it is a flat
   char startname[9];
   int  speed;
